@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator Pro</title>
+
+<link rel="stylesheet" href="index.css">
+<link rel="manifest" href="manifest.json">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>CALCULATOR PRO</h1>
+        <p>Smart Dashboard Calculator</p>
+    </header>
+
+    <main class="dashboard">
+
+        
+        <section class="calculator-card glass">
+
+            <div class="display">
+                <input type="text" id="screen" readonly>
+            </div>
+
+            <div class="buttons">
+
+                <button onclick="clearScreen()" class="operator">AC</button>
+                <button onclick="appendValue('%')" class="operator">%</button>
+                <button onclick="appendValue('/')" class="operator">÷</button>
+                <button onclick="deleteLast()" class="operator">⌫</button>
+
+                <button onclick="appendValue('7')">7</button>
+                <button onclick="appendValue('8')">8</button>
+                <button onclick="appendValue('9')">9</button>
+                <button onclick="appendValue('*')" class="operator">×</button>
+
+                <button onclick="appendValue('4')">4</button>
+                <button onclick="appendValue('5')">5</button>
+                <button onclick="appendValue('6')">6</button>
+                <button onclick="appendValue('-')" class="operator">−</button>
+
+                <button onclick="appendValue('1')">1</button>
+                <button onclick="appendValue('2')">2</button>
+                <button onclick="appendValue('3')">3</button>
+                <button onclick="appendValue('+')" class="operator">+</button>
+
+                <button onclick="appendValue('0')" class="zero">0</button>
+                <button onclick="appendValue('.')">.</button>
+                <button onclick="calculate()" class="equal">=</button>
+
+            </div>
+
+        </section>
+
+        
+        <section class="history-card glass">
+
+            <h2>Calculation History</h2>
+
+            <div id="historyList">
+                <p>No calculations yet</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    
+    <section class="stats glass">
+
+        <h2>Quick Statistics</h2>
+
+        <div class="stat-grid">
+
+            <div class="stat-box">
+                <h3 id="totalCalc">0</h3>
+                <span>Total Calculations</span>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="lastResult">0</h3>
+                <span>Last Result</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="script.js">
+</script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+
+</body>
+</html>
